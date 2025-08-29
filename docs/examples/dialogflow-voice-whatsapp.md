@@ -116,7 +116,7 @@ app.use(express.json());
 
 app.post("/webhook", async (req, res) => {
   const query = req.body.Body;
-  const response = await fetch("https://$REGION-dialogflow.googleapis.com/v3/projects/$PROJECT_ID/locations/$REGION/agents/$AGENT_ID/sessions/-:detectIntent", {
+  const response = await fetch(`https://${process.env.REGION}-dialogflow.googleapis.com/v3/projects/${process.env.PROJECT_ID}/locations/${process.env.REGION}/agents/${process.env.AGENT_ID}/sessions/-:detectIntent`, {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${process.env.GOOGLE_ACCESS_TOKEN}`,
